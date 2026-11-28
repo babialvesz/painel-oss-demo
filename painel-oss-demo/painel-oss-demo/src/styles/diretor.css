@@ -1,0 +1,81 @@
+/* Visão do diretor: resumo em uma frase, 4 números, lista de ação e coluna de tendências.
+   Uma coluna no celular; fontes maiores pensando em leitura rápida. */
+
+.dir { display: flex; flex-direction: column; gap: 20px; }
+.dir .card { margin-bottom: 0; }
+.dir a { color: inherit; text-decoration: none; }
+
+/* resumo */
+.dir-resumo h1 { font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
+.dir-nota { font-weight: 500; }
+.dir-frase { margin-top: 8px; font-size: clamp(19px, 2.4vw, 25px); line-height: 1.4; font-weight: 550; max-width: 62ch; }
+
+/* 4 números */
+.dir-numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.dir-num { display: flex; flex-direction: column; gap: 4px; background: var(--card); border: 1px solid var(--borda); border-radius: var(--raio-sm); padding: 16px; min-width: 0; }
+a.dir-num:hover { background: var(--card-hover); border-color: var(--borda-forte); }
+.dir-num span { font-size: 14px; color: var(--texto-2); }
+.dir-num b { font-size: clamp(26px, 3vw, 34px); font-weight: 700; line-height: 1.1; }
+.dir-num b small { font-size: .55em; color: var(--muted); font-weight: 600; }
+.dir-num em { font-style: normal; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+
+/* duas colunas: ação (larga) + tendências */
+.dir-colunas { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.dir-acao { flex: 999 1 560px; min-width: 0; padding: 0; overflow: hidden; }
+.dir-lateral { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.dir-lateral h2 { font-size: 17px; }
+
+.dir-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; padding: 18px 20px 12px; }
+.dir-topo h2 { font-size: 18px; }
+.dir-topo .muted { font-size: 13px; }
+
+/* lista de ação */
+.dir-lista { list-style: none; margin: 0; padding: 0; }
+.dir-lista li { border-top: 1px solid var(--borda); }
+.dir-lista a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 20px; min-height: 44px; }
+.dir-lista a:hover { background: var(--card-hover); }
+.dir-unidade { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.dir-unidade b { font-size: 15.5px; overflow-wrap: anywhere; }
+.dir-unidade .pill { white-space: normal; }
+.dir-sugestao { flex: 2 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: 14.5px; }
+.dir-sugestao small { font-size: 12px; font-weight: 600; color: var(--muted); }
+.dir-valor { margin-left: auto; font-size: 16px; font-weight: 700; text-align: right; white-space: nowrap; }
+.dir-rodape-link { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 20px; border-top: 1px solid var(--borda); font-size: 14px; font-weight: 600; color: var(--acento) !important; }
+.dir-lateral .dir-rodape-link { padding: 0; margin-top: 4px; }
+
+/* tendências */
+.dir-lateral-sub { font-size: 13.5px; color: var(--texto-2); }
+.dir-grande { font-size: 26px; font-weight: 700; margin: 6px 0; }
+.dir-grande small { font-size: 15px; color: var(--muted); font-weight: 600; }
+.dir-mapa-bloco { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--borda); margin-top: 14px; padding-top: 14px; }
+.dir-mapa { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.dir-mes { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.dir-mes small { font-size: 12px; color: var(--muted); }
+.dir-celula { width: 100%; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; box-sizing: border-box; }
+.dir-celula.vazio { background: var(--card-2); border: 1px dashed var(--borda-forte); color: var(--muted); font-weight: 500; }
+.dir-celula.leve, .dir-legenda i.leve { background: var(--vermelho-fundo); color: var(--texto); }
+.dir-celula.medio, .dir-legenda i.medio { background: color-mix(in srgb, var(--vermelho) 45%, var(--card)); color: var(--texto); }
+.dir-celula.forte, .dir-legenda i.forte { background: var(--vermelho); color: #fff; }
+.dir-celula.atual { outline: 2px solid var(--texto); outline-offset: 1px; }
+.dir-legenda { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--texto-2); }
+.dir-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.dir-legenda i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+.dir-puxou { list-style: none; margin: 8px 0 0; padding: 0; }
+.dir-puxou li { border-top: 1px solid var(--borda); }
+.dir-puxou a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; min-height: 44px; }
+.dir-puxou a > span { display: flex; flex-direction: column; min-width: 0; }
+.dir-puxou a > span:last-child { align-items: flex-end; font-weight: 700; white-space: nowrap; }
+.dir-puxou small { font-size: 12.5px; color: var(--texto-2); font-weight: 500; overflow-wrap: anywhere; }
+
+.dir-nota-rodape { font-size: 12.5px; color: var(--muted); max-width: 90ch; }
+
+@media (max-width: 900px) {
+  .dir-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .dir-lista a { padding: 14px 16px; }
+  .dir-topo { padding: 16px 16px 10px; }
+  .dir-rodape-link { padding: 0 16px; }
+  .dir-valor { margin-left: 0; }
+}

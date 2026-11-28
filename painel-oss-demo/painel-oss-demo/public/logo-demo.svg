@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 58" width="300" height="58">
+  <rect x="2" y="5" width="48" height="48" rx="10" fill="#094780"/>
+  <rect x="12" y="30" width="7" height="15" rx="1.5" fill="#fff"/>
+  <rect x="22.5" y="21" width="7" height="24" rx="1.5" fill="#fff"/>
+  <rect x="33" y="13" width="7" height="32" rx="1.5" fill="#5BC0EB"/>
+  <text x="60" y="28" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#094780">Painel OSS</text>
+  <text x="60" y="47" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#D97706">DEMONSTRAÇÃO · DADOS FICTÍCIOS</text>
+</svg>
